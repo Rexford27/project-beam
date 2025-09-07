@@ -1,0 +1,121 @@
+[gd_scene load_steps=10 format=3 uid="uid://dmm1egemu5xqy"]
+
+[ext_resource type="Shader" path="res://worlds/curve-shader.gdshader" id="1_0yh3c"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qc8w1"]
+albedo_color = Color(0.552956, 0.552956, 0.552956, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_24pd5"]
+material = SubResource("StandardMaterial3D_qc8w1")
+size = Vector3(1, 0.2, 20)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rlxsa"]
+render_priority = 0
+shader = ExtResource("1_0yh3c")
+shader_parameter/CURVATURE_ACTIVE = true
+shader_parameter/CURVATURE_VERTICAL = 1.0
+shader_parameter/CURVATURE_HORIZONTAL = 0.0870001
+shader_parameter/CURVATURE_POWER = 5.0
+shader_parameter/CURVATURE_DISTANCE = 25.0
+shader_parameter/albedo_color = Color(1, 0, 0.117647, 1)
+shader_parameter/metallic = 0.45
+shader_parameter/roughness = 0.45
+shader_parameter/ao_strength = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_6qign"]
+material = SubResource("ShaderMaterial_rlxsa")
+size = Vector3(1.3, 1.8, 3.9)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ojxwp"]
+render_priority = 0
+shader = ExtResource("1_0yh3c")
+shader_parameter/CURVATURE_ACTIVE = true
+shader_parameter/CURVATURE_VERTICAL = 0.2
+shader_parameter/CURVATURE_HORIZONTAL = 0.0870001
+shader_parameter/CURVATURE_POWER = 5.0
+shader_parameter/CURVATURE_DISTANCE = 28.769
+shader_parameter/albedo_color = Color(0.309804, 1, 1, 1)
+shader_parameter/metallic = 0.0
+shader_parameter/roughness = 0.5
+shader_parameter/ao_strength = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_k7w5j"]
+material = SubResource("ShaderMaterial_ojxwp")
+size = Vector3(4, 0.2, 20)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n4bqh"]
+render_priority = 0
+shader = ExtResource("1_0yh3c")
+shader_parameter/CURVATURE_ACTIVE = true
+shader_parameter/CURVATURE_VERTICAL = -0.824
+shader_parameter/CURVATURE_HORIZONTAL = 0.0870001
+shader_parameter/CURVATURE_POWER = 5.0
+shader_parameter/CURVATURE_DISTANCE = 28.769
+shader_parameter/albedo_color = Color(0.572988, 0.572988, 0.572988, 1)
+shader_parameter/metallic = 0.0
+shader_parameter/roughness = 0.5
+shader_parameter/ao_strength = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_bjqok"]
+material = SubResource("ShaderMaterial_n4bqh")
+size = Vector3(1, 0.2, 20)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="lane-1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.12, 2.08165e-12)
+visible = false
+mesh = SubResource("BoxMesh_24pd5")
+
+[node name="left-train4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, -8)
+mesh = SubResource("BoxMesh_6qign")
+
+[node name="left-train5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, -4)
+mesh = SubResource("BoxMesh_6qign")
+
+[node name="left-train6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, 0)
+mesh = SubResource("BoxMesh_6qign")
+
+[node name="left-train7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, 4)
+mesh = SubResource("BoxMesh_6qign")
+
+[node name="mid-train1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.1, 8)
+mesh = SubResource("BoxMesh_6qign")
+
+[node name="mid-train2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.1, 4)
+mesh = SubResource("BoxMesh_6qign")
+
+[node name="mid-train3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.1, 0)
+mesh = SubResource("BoxMesh_6qign")
+
+[node name="mid-train4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.1, -4)
+mesh = SubResource("BoxMesh_6qign")
+
+[node name="mid-train5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.1, -8)
+mesh = SubResource("BoxMesh_6qign")
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
+mesh = SubResource("BoxMesh_k7w5j")
+
+[node name="lane-2" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.12, 2.08165e-12)
+mesh = SubResource("BoxMesh_bjqok")
+
+[node name="lane-3" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.23517e-08, 0.119773, 0)
+mesh = SubResource("BoxMesh_bjqok")
+
+[node name="lane-4" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.12, 2.08165e-12)
+mesh = SubResource("BoxMesh_bjqok")

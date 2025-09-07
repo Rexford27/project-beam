@@ -1,11 +1,27 @@
 extends CharacterBody3D
 
 var gravity = 1
+var move_speed = 10
+var lane = 2
+
 @onready var jump_settings: Node = $"jump-settings"
+@onready var pid_manager: Node = $"pid-manager"
 
 func _physics_process(delta: float) -> void:
-	velocity.y = delta * jump_settings._get_output() * 10
+	apply_controls()
+	velocity.y = jump_settings.get_output() * 8
+	velocity.x = pid_manager.output 
+	velocity.z = 0
+	#velocity.x = move_toward(global_position.x,-1,move_speed)
 	move_and_slide()
+
+func apply_controls():
+	if Input.is_action_just_pressed("left"):
+		lane += 1
+	if Input.is_action_just_pressed("right"):
+		lane -= 1
+	lane = clampi(lane,1,3)
+	print(lane)
 
 #const SPEED = 5.0
 #const JUMP_VELOCITY = 4.5

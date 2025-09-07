@@ -1,6 +1,15 @@
-[gd_scene load_steps=7 format=3 uid="uid://dylinb4suydck"]
+[gd_scene load_steps=10 format=3 uid="uid://dylinb4suydck"]
 
+[ext_resource type="Script" path="res://worlds/obstacles-group.gd" id="1_33lgb"]
 [ext_resource type="PackedScene" uid="uid://sl2ktquwxspw" path="res://player.tscn" id="1_q6k0k"]
+[ext_resource type="PackedScene" uid="uid://jgchr1xx3wwf" path="res://worlds/carrier.tscn" id="1_rg5xr"]
+[ext_resource type="Script" path="res://worlds/camera.gd" id="4_53ebn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_130fn"]
+size = Vector3(10, 0.2, 3.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_5d42r"]
+data = PackedVector3Array(-5, 0.1, 1.95, 5, 0.1, 1.95, -5, -0.1, 1.95, 5, 0.1, 1.95, 5, -0.1, 1.95, -5, -0.1, 1.95, 5, 0.1, -1.95, -5, 0.1, -1.95, 5, -0.1, -1.95, -5, 0.1, -1.95, -5, -0.1, -1.95, 5, -0.1, -1.95, 5, 0.1, 1.95, 5, 0.1, -1.95, 5, -0.1, 1.95, 5, 0.1, -1.95, 5, -0.1, -1.95, 5, -0.1, 1.95, -5, 0.1, -1.95, -5, 0.1, 1.95, -5, -0.1, -1.95, -5, 0.1, 1.95, -5, -0.1, 1.95, -5, -0.1, -1.95, 5, 0.1, 1.95, -5, 0.1, 1.95, 5, 0.1, -1.95, -5, 0.1, 1.95, -5, 0.1, -1.95, 5, 0.1, -1.95, -5, -0.1, 1.95, 5, -0.1, 1.95, -5, -0.1, -1.95, 5, -0.1, 1.95, 5, -0.1, -1.95, -5, -0.1, -1.95)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uhs2n"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -13,15 +22,21 @@ sky_material = SubResource("ProceduralSkyMaterial_uhs2n")
 background_mode = 2
 sky = SubResource("Sky_rwpbx")
 tonemap_mode = 2
+tonemap_exposure = 1.8
+ssao_enabled = true
+sdfgi_enabled = true
 glow_enabled = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_130fn"]
-size = Vector3(3.9, 0.2, 3.9)
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_rcmr3"]
-data = PackedVector3Array(-1.95, 0.1, 1.95, 1.95, 0.1, 1.95, -1.95, -0.1, 1.95, 1.95, 0.1, 1.95, 1.95, -0.1, 1.95, -1.95, -0.1, 1.95, 1.95, 0.1, -1.95, -1.95, 0.1, -1.95, 1.95, -0.1, -1.95, -1.95, 0.1, -1.95, -1.95, -0.1, -1.95, 1.95, -0.1, -1.95, 1.95, 0.1, 1.95, 1.95, 0.1, -1.95, 1.95, -0.1, 1.95, 1.95, 0.1, -1.95, 1.95, -0.1, -1.95, 1.95, -0.1, 1.95, -1.95, 0.1, -1.95, -1.95, 0.1, 1.95, -1.95, -0.1, -1.95, -1.95, 0.1, 1.95, -1.95, -0.1, 1.95, -1.95, -0.1, -1.95, 1.95, 0.1, 1.95, -1.95, 0.1, 1.95, 1.95, 0.1, -1.95, -1.95, 0.1, 1.95, -1.95, 0.1, -1.95, 1.95, 0.1, -1.95, -1.95, -0.1, 1.95, 1.95, -0.1, 1.95, -1.95, -0.1, -1.95, 1.95, -0.1, 1.95, 1.95, -0.1, -1.95, -1.95, -0.1, -1.95)
-
 [node name="dev-yard" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_130fn")
+skeleton = NodePath("../obstacles-group")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_5d42r")
 
 [node name="env-settings" type="Node" parent="."]
 
@@ -33,14 +48,17 @@ transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75
 shadow_enabled = true
 
 [node name="obstacles-group" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 2.08165e-12, -58)
+script = ExtResource("1_33lgb")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="obstacles-group"]
-mesh = SubResource("BoxMesh_130fn")
+[node name="carrier" parent="obstacles-group" instance=ExtResource("1_rg5xr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.08165e-12, -2.08165e-12, 49)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="obstacles-group/MeshInstance3D"]
+[node name="carrier2" parent="obstacles-group" instance=ExtResource("1_rg5xr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.08165e-12, -2.08165e-12, 29)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="obstacles-group/MeshInstance3D/StaticBody3D"]
-shape = SubResource("ConcavePolygonShape3D_rcmr3")
+[node name="carrier3" parent="obstacles-group" instance=ExtResource("1_rg5xr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.08165e-12, -2.08165e-12, 9)
 
 [node name="coins-group" type="Node3D" parent="."]
 
@@ -48,4 +66,5 @@ shape = SubResource("ConcavePolygonShape3D_rcmr3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.714328, 0)
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.980911, 0.194457, 0, -0.194457, 0.980911, 0, 4.29726, 6.65422)
+transform = Transform3D(1, 0, 0, 0, 0.997817, -0.0660475, 0, 0.0660475, 0.997817, 0, 2.79726, 5.65422)
+script = ExtResource("4_53ebn")

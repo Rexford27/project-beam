@@ -1,15 +1,20 @@
-[gd_scene load_steps=6 format=3 uid="uid://sl2ktquwxspw"]
+[gd_scene load_steps=8 format=3 uid="uid://sl2ktquwxspw"]
 
 [ext_resource type="Script" path="res://player.gd" id="1_n056u"]
 [ext_resource type="Script" path="res://jump-settings.gd" id="2_hk53p"]
+[ext_resource type="Script" path="res://pid-manager.gd" id="3_fcjn4"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_hrvyt"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_5e2aw"]
 
-[sub_resource type="Curve" id="Curve_0e7vq"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.482759, 1), 0.00795291, 0.00795291, 0, 0, Vector2(1, 0.00313413), 0.0, 0.0, 0, 0]
-point_count = 3
+[sub_resource type="Curve" id="Curve_uajhx"]
+min_value = -1.0
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.240838, 0.196532), -1.81064, -1.81064, 0, 0, Vector2(0.479058, 0.00578046), -0.0929727, -0.0929727, 0, 0, Vector2(0.89267, -0.0115607), 0.0, 0.0, 0, 0, Vector2(1, -0.537), -0.816034, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="BoxMesh" id="BoxMesh_5xxmt"]
+size = Vector3(0.5, 0.8, 0.5)
 
 [node name="player" type="CharacterBody3D"]
 script = ExtResource("1_n056u")
@@ -18,9 +23,16 @@ script = ExtResource("1_n056u")
 shape = SubResource("SphereShape3D_hrvyt")
 
 [node name="shape-debug" type="MeshInstance3D" parent="CollisionShape3D"]
+visible = false
 mesh = SubResource("SphereMesh_5e2aw")
 skeleton = NodePath("../..")
 
 [node name="jump-settings" type="Node" parent="."]
 script = ExtResource("2_hk53p")
-jump_curve = SubResource("Curve_0e7vq")
+jump_curve = SubResource("Curve_uajhx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_5xxmt")
+
+[node name="pid-manager" type="Node" parent="."]
+script = ExtResource("3_fcjn4")

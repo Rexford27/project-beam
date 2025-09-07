@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://bswvxr582c326"]
+
+[ext_resource type="PackedScene" uid="uid://dajpemupbifwo" path="res://train.tscn" id="1_b55ec"]
+[ext_resource type="PackedScene" uid="uid://mqckym4q8ud6" path="res://env.tscn" id="2_0n8uv"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="train3" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, 0)
+
+[node name="train4" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, 4)
+
+[node name="train5" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, 8)
+
+[node name="train6" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -8)
+
+[node name="train7" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -4)
+
+[node name="train10" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, 8)
+
+[node name="env" parent="." instance=ExtResource("2_0n8uv")]
