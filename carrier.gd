@@ -7,6 +7,9 @@ const TRAIN_YARD_3 = preload("res://worlds/train-yard-3.tscn")
 
 var selected_layout
 
+var section_layout_id
+
+
 var layout_dice = 0
 var carrier_speed
 # Called when the node enters the scene tree for the first time.
@@ -30,4 +33,9 @@ func _physics_process(delta: float) -> void:
 func _on_visible_on_screen_notifier_3d_screen_exited() -> void:
 	queue_free()
 	print("delete")
+
+func get_section_layout():
+	pass
+	#match  section_layout_id:
+		#pass
 

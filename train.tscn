@@ -6,9 +6,9 @@
 render_priority = 0
 shader = ExtResource("1_1ecoe")
 shader_parameter/CURVATURE_ACTIVE = true
-shader_parameter/CURVATURE_VERTICAL = -0.1
-shader_parameter/CURVATURE_HORIZONTAL = 0.0870001
-shader_parameter/CURVATURE_POWER = 5.0
+shader_parameter/CURVATURE_VERTICAL = 0.0
+shader_parameter/CURVATURE_HORIZONTAL = 0.0
+shader_parameter/CURVATURE_POWER = 0.0
 shader_parameter/CURVATURE_DISTANCE = 25.0
 shader_parameter/albedo_color = Color(1, 0, 0.117647, 1)
 shader_parameter/metallic = 0.45

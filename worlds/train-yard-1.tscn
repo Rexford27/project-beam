@@ -1,26 +1,147 @@
-[gd_scene load_steps=3 format=3 uid="uid://bswvxr582c326"]
+[gd_scene load_steps=6 format=3 uid="uid://bswvxr582c326"]
 
-[ext_resource type="PackedScene" uid="uid://dajpemupbifwo" path="res://train.tscn" id="1_b55ec"]
-[ext_resource type="PackedScene" uid="uid://mqckym4q8ud6" path="res://env.tscn" id="2_0n8uv"]
+[ext_resource type="PackedScene" uid="uid://cfoelshytohwh" path="res://train.tscn" id="1_b55ec"]
+[ext_resource type="PackedScene" uid="uid://bvf0v0jg1r321" path="res://env.tscn" id="2_0n8uv"]
+[ext_resource type="Shader" path="res://curve-shader.gdshader" id="3_fijp1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2u5vd"]
+render_priority = 0
+shader = ExtResource("3_fijp1")
+shader_parameter/CURVATURE_ACTIVE = true
+shader_parameter/CURVATURE_VERTICAL = 0.0
+shader_parameter/CURVATURE_HORIZONTAL = 0.0
+shader_parameter/CURVATURE_POWER = 0.0
+shader_parameter/CURVATURE_DISTANCE = 25.0
+shader_parameter/albedo_color = Color(0, 1, 1, 1)
+shader_parameter/metallic = 0.45
+shader_parameter/roughness = 0.45
+shader_parameter/ao_strength = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_4pgqc"]
+material = SubResource("ShaderMaterial_2u5vd")
+size = Vector3(1.3, 1.8, 11.7)
 
 [node name="Node3D" type="Node3D"]
 
 [node name="train3" parent="." instance=ExtResource("1_b55ec")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, 82)
 
-[node name="train4" parent="." instance=ExtResource("1_b55ec")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, 4)
+[node name="train8" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, 78)
 
-[node name="train5" parent="." instance=ExtResource("1_b55ec")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, 8)
-
-[node name="train6" parent="." instance=ExtResource("1_b55ec")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -8)
-
-[node name="train7" parent="." instance=ExtResource("1_b55ec")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -4)
+[node name="train9" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, 68)
 
 [node name="train10" parent="." instance=ExtResource("1_b55ec")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, 64)
+
+[node name="train4" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, 86)
+
+[node name="train5" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, 90)
+
+[node name="train6" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, 82)
+
+[node name="train7" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, 86)
+
+[node name="train11" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, 42)
+
+[node name="train14" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, 38)
+
+[node name="train15" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, 34)
+
+[node name="train12" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, 46)
+
+[node name="train16" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, 37.1)
+
+[node name="train17" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, 33.1)
+
+[node name="train18" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, 29.1)
+
+[node name="train19" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, 41.1)
 
 [node name="env" parent="." instance=ExtResource("2_0n8uv")]
+
+[node name="train20" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, 11)
+
+[node name="train21" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, 15)
+
+[node name="train22" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, 19)
+
+[node name="train23" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, -1)
+
+[node name="train24" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, 3)
+
+[node name="train42" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, -98)
+
+[node name="train25" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.1, 7)
+
+[node name="train26" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, 6)
+
+[node name="train27" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, 10)
+
+[node name="train28" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, 14)
+
+[node name="train29" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -6)
+
+[node name="train30" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -2)
+
+[node name="train31" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, 2)
+
+[node name="train32" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, -30)
+
+[node name="train33" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, -26)
+
+[node name="train34" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, -22)
+
+[node name="train35" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, -49)
+
+[node name="train37" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, -53)
+
+[node name="train38" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, -53)
+
+[node name="train39" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, -68)
+
+[node name="train40" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, -72)
+
+[node name="train43" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, -76)
+
+[node name="train36" parent="." instance=ExtResource("1_b55ec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, -45)
+
+[node name="measure" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -9, 75.2)
+mesh = SubResource("BoxMesh_4pgqc")

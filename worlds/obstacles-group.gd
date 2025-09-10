@@ -1,7 +1,7 @@
 extends Node3D
 
-var carrier_speed =15
-var carrier_size = 20
+var carrier_speed =25
+var carrier_size = 200
 const CARRIER = preload("res://worlds/carrier.tscn")
 
 # Called when the node enters the scene tree for the first time.
@@ -10,7 +10,7 @@ func _ready() -> void:
 	#var new_carrier = CARRIER.instantiate()
 	#add_child(new_carrier)
 	#new_carrier.global_position = last_carrier.global_position - last_carrier.global_basis.z * carrier_size
-
+#
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

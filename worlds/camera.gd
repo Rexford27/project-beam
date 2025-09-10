@@ -39,18 +39,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		global_position.y += output.y * delta  * 0.5
 
-var z =1.0
-func _process(delta: float) -> void:
-
-	global_rotation.z = z#lerp(global_rotation.z,z,delta)
-	await get_tree().create_timer(1).timeout
-	randomize()
-	if sign(z) == 1:
-		z *= -1.0
-	else:
-		z = 1.0
-	await get_tree().create_timer(1).timeout
-
 # General reusable PID function for 2D (x and y)
 func move_to_target(target: Vector2, current: Vector2, delta: float) -> Vector2:
 	current_error = target - current

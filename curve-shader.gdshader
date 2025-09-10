@@ -5,12 +5,12 @@ render_mode depth_prepass_alpha, cull_disabled;
 uniform bool CURVATURE_ACTIVE = true;
 
 // Vertical curvature: -1 = down, 1 = up
-uniform float CURVATURE_VERTICAL : hint_range(-1.0, 1.0) = 1.0;
+uniform float CURVATURE_VERTICAL : hint_range(-1.0, 1.0) = 0.0;
 // Horizontal curvature: -1 = left, 1 = right
 uniform float CURVATURE_HORIZONTAL : hint_range(-1.0, 1.0) = 0.0;
 
 // Curvature intensity (like power)
-uniform float CURVATURE_POWER : hint_range(0.0, 10.0) = 5.0;
+uniform float CURVATURE_POWER : hint_range(0.0, 10.0) = 0.0;
 
 // Curvature distance slider
 uniform float CURVATURE_DISTANCE : hint_range(1.0, 50.0) = 25.0;
