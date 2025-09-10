@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://ci4e0xd0x3cbc"]
+
+[ext_resource type="Texture2D" uid="uid://ccb281fnydu5n" path="res://icon.svg" id="1_i6r0f"]
+[ext_resource type="Script" path="res://experimental/testing.gd" id="1_y71du"]
+
+[node name="Node2D" type="Node2D"]
+position = Vector2(1, 0)
+script = ExtResource("1_y71du")
+
+[node name="a" type="Sprite2D" parent="."]
+position = Vector2(559, 80)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("1_i6r0f")
+
+[node name="b" type="Sprite2D" parent="."]
+position = Vector2(567, 339)
+texture = ExtResource("1_i6r0f")

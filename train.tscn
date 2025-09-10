@@ -1,10 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://dajpemupbifwo"]
+[gd_scene load_steps=5 format=3 uid="uid://cfoelshytohwh"]
 
-[ext_resource type="Shader" path="res://worlds/curve-shader.gdshader" id="1_oq0y6"]
+[ext_resource type="Shader" path="res://curve-shader.gdshader" id="1_1ecoe"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pojbs"]
 render_priority = 0
-shader = ExtResource("1_oq0y6")
+shader = ExtResource("1_1ecoe")
 shader_parameter/CURVATURE_ACTIVE = true
 shader_parameter/CURVATURE_VERTICAL = -0.1
 shader_parameter/CURVATURE_HORIZONTAL = 0.0870001

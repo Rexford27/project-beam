@@ -3,15 +3,18 @@ extends CharacterBody3D
 var gravity = 1
 var move_speed = 10
 var lane = 2
+var height_level = 1
 
+var brake_force = 0.0
 @onready var jump_settings: Node = $"jump-settings"
 @onready var pid_manager: Node = $"pid-manager"
 
 func _physics_process(delta: float) -> void:
 	apply_controls()
-	velocity.y = jump_settings.get_output() * 8
+	determine_height_level()
+	velocity.y = (jump_settings.get_output() * 8) - brake_force
 	velocity.x = pid_manager.output 
-	velocity.z = 0
+	velocity.z = pid_manager.z_output 
 	#velocity.x = move_toward(global_position.x,-1,move_speed)
 	move_and_slide()
 
@@ -21,7 +24,23 @@ func apply_controls():
 	if Input.is_action_just_pressed("right"):
 		lane -= 1
 	lane = clampi(lane,1,3)
-	print(lane)
+	if Input.is_action_just_pressed("down"):
+		brake_force = lerp(brake_force,80.0,10*get_physics_process_delta_time())
+	else:
+		if is_on_floor():
+			brake_force = 0.0
+		else:
+			brake_force = lerp(brake_force,0.0,get_physics_process_delta_time())
+
+func determine_height_level():
+	if global_position.y > 6:
+		height_level = 3
+	elif global_position.y > 2.3:
+		height_level = 2
+	else:
+		height_level = 1
+
+
 
 #const SPEED = 5.0
 #const JUMP_VELOCITY = 4.5

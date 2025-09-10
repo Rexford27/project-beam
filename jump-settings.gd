@@ -12,10 +12,12 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	_start_timer()
-	if Input.is_action_just_pressed("ui_accept"):
+	if Input.is_action_just_pressed("up") or Input.is_action_just_pressed('ui_accept'):
 		_reset_timer()
 
 
+func apply_jump():
+	_reset_timer()
 
 func _start_timer():
 	if timer == 1:

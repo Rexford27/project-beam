@@ -1,7 +1,7 @@
 [gd_scene load_steps=10 format=3 uid="uid://dylinb4suydck"]
 
 [ext_resource type="Script" path="res://worlds/obstacles-group.gd" id="1_33lgb"]
-[ext_resource type="PackedScene" uid="uid://sl2ktquwxspw" path="res://player.tscn" id="1_q6k0k"]
+[ext_resource type="PackedScene" uid="uid://bductmgwhfxwx" path="res://player.tscn" id="1_q6k0k"]
 [ext_resource type="PackedScene" uid="uid://jgchr1xx3wwf" path="res://worlds/carrier.tscn" id="1_rg5xr"]
 [ext_resource type="Script" path="res://worlds/camera.gd" id="4_53ebn"]
 

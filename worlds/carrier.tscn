@@ -65,7 +65,6 @@ mesh = SubResource("BoxMesh_lju5s")
 
 [node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
-visible = false
 
 [node name="layout-spawner" type="Node3D" parent="."]
 

@@ -1,16 +1,18 @@
-[gd_scene load_steps=8 format=3 uid="uid://sl2ktquwxspw"]
+[gd_scene load_steps=8 format=3 uid="uid://bductmgwhfxwx"]
 
 [ext_resource type="Script" path="res://player.gd" id="1_n056u"]
 [ext_resource type="Script" path="res://jump-settings.gd" id="2_hk53p"]
 [ext_resource type="Script" path="res://pid-manager.gd" id="3_fcjn4"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_hrvyt"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vr1j4"]
+radius = 0.295868
+height = 1.04025
 
 [sub_resource type="SphereMesh" id="SphereMesh_5e2aw"]
 
 [sub_resource type="Curve" id="Curve_uajhx"]
 min_value = -1.0
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.240838, 0.196532), -1.81064, -1.81064, 0, 0, Vector2(0.479058, 0.00578046), -0.0929727, -0.0929727, 0, 0, Vector2(0.89267, -0.0115607), 0.0, 0.0, 0, 0, Vector2(1, -0.537), -0.816034, 0.0, 0, 0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.240838, 0.196532), -1.81064, -1.81064, 0, 0, Vector2(0.479058, 0.00578046), -0.0929727, -0.0929727, 0, 0, Vector2(0.727749, -0.0973674), -1.22819, -1.22819, 0, 0, Vector2(1, -0.537), -0.816034, 0.0, 0, 0]
 point_count = 5
 
 [sub_resource type="BoxMesh" id="BoxMesh_5xxmt"]
@@ -20,7 +22,7 @@ size = Vector3(0.5, 0.8, 0.5)
 script = ExtResource("1_n056u")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = SubResource("SphereShape3D_hrvyt")
+shape = SubResource("CapsuleShape3D_vr1j4")
 
 [node name="shape-debug" type="MeshInstance3D" parent="CollisionShape3D"]
 visible = false
